@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>for you</title>
+<meta name="claude:search" content="A small old-fashioned storybook. Tap the green cloth cover and the book opens, stems grow up the page, flowers bloom one petal at a time into a bouquet, and a short poem fades in. Cream paper and ink-line botanical drawings, minimal and quiet. Similar to a digital bouquet card or a flower-bloom animation page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;1,400;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{
+  --desk:#d9cfb9; --deskink:#5d5545; --paper:#f4ecda; --paper2:#e2d6bc;
+  --ink:#2b2924; --soft:#6e6656; --cloth:#25392e; --gold:#c2a460;
+  --serif:"IM Fell English","Cormorant Garamond",Georgia,serif;
+  --ital:"Cormorant Garamond","IM Fell English",Georgia,serif;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--desk:#15120e;--deskink:#b9ad93;--paper:#eadfc7;--paper2:#cdc0a4;--cloth:#1c2c23;color-scheme:dark}
+}
+:root[data-theme="dark"]{--desk:#15120e;--deskink:#b9ad93;--paper:#eadfc7;--paper2:#cdc0a4;--cloth:#1c2c23;color-scheme:dark}
+html,body{height:100%;margin:0;overflow-x:hidden}
+body{background:var(--desk);color:var(--deskink);font-family:var(--ital);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px}
+
+.scene{perspective:1700px}
+.book{position:relative;width:min(92vw,400px,calc(82svh*.667));aspect-ratio:3/4.5}
+
+.page{position:absolute;inset:0;background:radial-gradient(ellipse at 30% 15%,rgba(255,255,255,.55),transparent 60%),var(--paper);
+  border-radius:2px 6px 6px 2px;color:var(--ink);display:flex;flex-direction:column;align-items:center;padding:30px 26px 26px;
+  box-shadow:2px 2px 0 var(--paper2),4px 4px 0 var(--paper),5px 5px 0 var(--paper2),0 20px 34px rgba(0,0,0,.28)}
+.page::before{content:"";position:absolute;inset:12px;border:1px solid rgba(43,41,36,.22);pointer-events:none}
+.to{font-family:var(--serif);font-style:italic;font-size:15px;color:var(--soft)}
+svg.bq{flex:1;min-height:0;width:100%}
+.poem{text-align:center;font-style:italic;font-size:clamp(14px,4.2vw,17px);line-height:1.5;margin:4px 0 0}
+.ln{display:block;opacity:0;transform:translateY(6px)}
+.sig{font-family:var(--serif);font-style:italic;font-size:14px;color:var(--soft);margin-top:8px;opacity:0;min-height:1em}
+
+.cover{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d;
+  transition:transform 1.8s cubic-bezier(.6,.05,.2,1);cursor:pointer;z-index:2}
+.open .cover{transform:rotateY(-160deg);pointer-events:none}
+.cover:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.face,.back{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px}
+.face{background:linear-gradient(90deg,rgba(0,0,0,.4),rgba(0,0,0,0) 5%,rgba(255,255,255,.06) 7%,rgba(0,0,0,0) 10%),var(--cloth);
+  box-shadow:0 22px 36px rgba(0,0,0,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:var(--gold)}
+.face::before{content:"";position:absolute;inset:18px;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:-6px}
+.back{transform:rotateY(180deg);background:var(--paper2)}
+.title{font-family:var(--serif);font-style:italic;font-size:32px;letter-spacing:.03em}
+.orn{font-size:24px;line-height:1}
+.tap{font-style:italic;font-size:15px;opacity:.85;animation:pulse 2.6s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35}}
+
+/* growth */
+.stem{fill:none;stroke:#4d6b4f;stroke-width:1.8;stroke-dasharray:1;stroke-dashoffset:1}
+.petal,.core,.leaf{transform:scale(0);transform-origin:0 0;stroke:#2b2924;stroke-width:1}
+.leaf path{fill:#8fa982;stroke:#2b2924;stroke-width:1}
+.leaf .rib{fill:none;stroke:#2b2924;stroke-width:.8}
+.ribbon{opacity:0}
+.grow .stem{animation:draw 3.2s ease-in-out forwards;animation-delay:var(--d)}
+.grow .petal{animation:pop 1.7s cubic-bezier(.2,.8,.25,1) forwards;animation-delay:calc(var(--d) + var(--i)*.11s)}
+.grow .core{animation:pop 1s ease-out forwards;animation-delay:calc(var(--d) + .3s)}
+.grow .leaf{animation:pop 1.4s ease-out forwards;animation-delay:var(--d)}
+.grow .ribbon{animation:fade 1.6s ease forwards;animation-delay:var(--d)}
+.grow .ln{animation:fade 1.8s ease forwards;animation-delay:calc(8.5s + var(--i)*1.4s)}
+.grow .sig{animation:fade 1.8s ease forwards;animation-delay:15.5s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pop{to{transform:scale(1)}}
+@keyframes fade{to{opacity:1;transform:none}}
+
+.again{font:italic 16px var(--ital);color:var(--deskink);background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 1px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity 1.2s}
+.again.show{opacity:.85;pointer-events:auto}
+.again:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+@media (prefers-reduced-motion:reduce){
+  *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
+}
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="book" id="book">
+    <div class="page">
+      <div class="to">for <span class="who">you</span></div>
+      <svg class="bq" id="stage" viewBox="0 0 400 560" role="img" aria-label="A bouquet of flowers slowly blooming">
+        <g id="stems">
+          <path class="stem" pathLength="1" style="--d:.2s" d="M200 520C200 400 205 260 200 170"/>
+          <path class="stem" pathLength="1" style="--d:.6s" d="M200 520C180 420 130 330 122 232"/>
+          <path class="stem" pathLength="1" style="--d:1s" d="M200 520C215 420 270 330 283 215"/>
+          <path class="stem" pathLength="1" style="--d:1.4s" d="M200 520C170 460 100 400 72 318"/>
+          <path class="stem" pathLength="1" style="--d:1.8s" d="M200 520C230 470 310 420 334 330"/>
+        </g>
+        <g id="leaves"></g>
+        <g id="flowers"></g>
+        <g class="ribbon" style="--d:6.8s" fill="#8c3b3b" stroke="#2b2924" stroke-width="1" stroke-linejoin="round">
+          <path d="M194 494L178 536L190 530L196 540L204 496Z"/>
+          <path d="M206 494L222 536L210 530L204 540L198 496Z"/>
+          <path d="M200 486C176 462 158 488 184 494Z"/>
+          <path d="M200 486C224 462 242 488 216 494Z"/>
+          <path d="M178 476Q200 484 222 476L225 492Q200 500 175 492Z"/>
+          <circle cx="200" cy="488" r="5"/>
+        </g>
+      </svg>
+      <p class="poem">
+        <span class="ln" style="--i:0">I’m no good at poems —</span>
+        <span class="ln" style="--i:1">I only know the best things grow slowly,</span>
+        <span class="ln" style="--i:2">a stem, a leaf, a long wait,</span>
+        <span class="ln" style="--i:3">and then, all at once, this.</span>
+        <span class="ln" style="--i:4">Take it. It’s for you.</span>
+      </p>
+      <div class="sig" id="sig"></div>
+    </div>
+    <div class="cover" id="cover" role="button" tabindex="0" aria-label="Open the book">
+      <div class="face">
+        <div class="orn">❦</div>
+        <div class="title">for <span class="who">you</span></div>
+        <div class="tap">tap to open</div>
+      </div>
+      <div class="back"></div>
+    </div>
+  </div>
+</div>
+<button class="again" id="again" type="button">grow it again</button>
+
+<script>
+// Change these two lines to personalise the page.
+const TO = "you";   // his name, e.g. "Aarav"
+const FROM = "";    // your name or initial, e.g. "T." (leave empty for anonymous)
+
+document.querySelectorAll('.who').forEach(el => el.textContent = TO);
+if (FROM) document.getElementById('sig').textContent = "— " + FROM;
+
+function flower(x, y, s, d, n, w, h, fill, coreR, coreFill, tear, rot) {
+  let p = "";
+  const path = `M0 -4C${-w} ${-h*.35} ${-w*.8} ${-h*.9} 0 ${-h}C${w*.8} ${-h*.9} ${w} ${-h*.35} 0 -4Z`;
+  const shape = tear ? `<path d="${path}"` : `<ellipse cy="${-h/2-4}" rx="${w}" ry="${h/2}"`;
+  for (let i = 0; i < n; i++) {
+    p += `<g transform="rotate(${i*360/n})">${shape} class="petal" style="--i:${i}" fill="${fill}"/></g>`;
+  }
+  return `<g transform="translate(${x} ${y}) rotate(${rot||0}) scale(${s})" style="--d:${d}s">${p}<circle class="core" r="${coreR}" fill="${coreFill}" stroke-width="1"/></g>`;
+}
+function tulip(x, y, s, d, f1, f2) {
+  return `<g transform="translate(${x} ${y}) scale(${s})" style="--d:${d}s" stroke-linejoin="round">
+    <path class="petal" style="--i:0" fill="${f1}" d="M0 2C-18 -2 -20 -28 -15 -46C-6 -36 -2 -20 0 2Z"/>
+    <path class="petal" style="--i:2" fill="${f1}" d="M0 2C18 -2 20 -28 15 -46C6 -36 2 -20 0 2Z"/>
+    <path class="petal" style="--i:5" fill="${f2}" d="M0 4C-12 0 -12 -30 0 -50C12 -30 12 0 0 4Z"/></g>`;
+}
+function leaf(x, y, r, s, d) {
+  return `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><g class="leaf" style="--d:${d}s">
+    <path d="M0 0C8 -9 26 -10 38 0C26 9 8 9 0 0Z"/><path class="rib" d="M2 0L33 0"/></g></g>`;
+}
+
+document.getElementById('leaves').innerHTML =
+  leaf(203,400,-45,1,2.2) + leaf(203,340,-135,.9,2.6) + leaf(166,403,-150,.9,2.9) +
+  leaf(138,318,-30,.8,3.3) + leaf(232,403,-30,.9,3.5) + leaf(262,314,-150,.8,3.9) +
+  leaf(135,427,-160,.9,4.2) + leaf(269,440,-20,.9,4.5);
+
+document.getElementById('flowers').innerHTML =
+  flower(200,165,1.05,3.4,13,7,28,'#fbf6ea',8.5,'#d9a441',false) +
+  tulip(122,232,1,4.0,'#d48f80','#e5a99a') +
+  flower(283,215,1,4.6,8,12,30,'#e3a6a8',0,'#e3a6a8',true) +
+  flower(283,215,.62,5.0,8,10,26,'#f0c9c4',6,'#d9a441',true,22.5) +
+  flower(72,318,.8,5.2,11,6,24,'#e6bb62',7,'#7a4a2a',false) +
+  tulip(334,330,.9,5.8,'#c97b84','#dd97a0');
+
+const book = document.getElementById('book'), stage = document.getElementById('book');
+const again = document.getElementById('again');
+function grow() {
+  book.classList.remove('grow'); void book.offsetWidth; book.classList.add('grow');
+  again.classList.remove('show');
+  setTimeout(() => again.classList.add('show'), 17000);
+}
+function openBook() {
+  if (book.classList.contains('open')) return;
+  book.classList.add('open');
+  setTimeout(grow, 1300);
+}
+const cover = document.getElementById('cover');
+cover.addEventListener('click', openBook);
+cover.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openBook(); } });
+again.addEventListener('click', grow);
+</script>
+</body>
+</html>
